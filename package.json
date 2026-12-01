@@ -2,6 +2,7 @@
   "name": "shitansh-interiors",
   "private": true,
   "version": "1.0.0",
+  "homepage": "https://tawadeworks.github.io/Shitansh-Interiors/",
   "type": "module",
   "scripts": {
     "dev": "vite",
