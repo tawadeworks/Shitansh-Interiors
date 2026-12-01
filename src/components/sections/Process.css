@@ -1,0 +1,200 @@
+/* ==========================================================================
+   Section 02 — Design Process
+   Tinted section base + softly washed interior photograph behind glass panels
+   ========================================================================== */
+
+.process {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background-color: #f4ede3;
+  background-image: linear-gradient(
+      100deg,
+      rgba(249, 244, 237, 0.97) 0%,
+      rgba(249, 244, 237, 0.94) 45%,
+      rgba(248, 242, 234, 0.84) 72%,
+      rgba(246, 239, 230, 0.7) 100%
+    ),
+    url('../../assets/images/process/four-structured-bg.webp');
+  background-size: cover;
+  background-position: center right;
+}
+
+/* Fine architectural arcs (decorative) */
+.process::before,
+.process::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  border-radius: 50%;
+  border: 1px solid rgba(166, 124, 82, 0.14);
+  pointer-events: none;
+}
+
+.process::before {
+  width: 46rem;
+  height: 46rem;
+  top: -30rem;
+  right: 18%;
+}
+
+.process::after {
+  width: 60rem;
+  height: 60rem;
+  bottom: -44rem;
+  left: -26rem;
+}
+
+.process__inner {
+  position: relative;
+}
+
+/* ---------- Header ---------- */
+.process__header {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin-bottom: 2.75rem;
+}
+
+.process__eyebrow {
+  display: flex;
+  align-items: center;
+  margin-bottom: 1.25rem;
+}
+
+.process__eyebrow::after {
+  content: '';
+  flex: 0 1 14rem;
+  height: 1px;
+  margin-left: 2rem;
+  background: linear-gradient(90deg, rgba(138, 90, 43, 0.75), rgba(138, 90, 43, 0));
+}
+
+.process__title {
+  max-width: 54rem;
+  font-family: var(--font-serif);
+  font-size: clamp(2.125rem, 1.25rem + 3vw, 3.875rem);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  font-weight: 400;
+  color: var(--charcoal);
+}
+
+.process__title em {
+  font-style: italic;
+  color: #8a5a2b;
+}
+
+.process__lead {
+  max-width: 28rem;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #4f4a42;
+}
+
+.process__lead::after {
+  content: '';
+  display: block;
+  width: 7.5rem;
+  height: 1px;
+  margin-top: 1.75rem;
+  background: rgba(138, 90, 43, 0.55);
+}
+
+/* ---------- Active stage pill (sits on the timeline card's top edge) ---------- */
+.process__timeline-wrap {
+  position: relative;
+  margin-bottom: 2.75rem;
+}
+
+.process__active {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: flex-end;
+  margin: 0 2rem -0.875rem;
+}
+
+.process__active-text {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-full);
+  background: rgba(244, 235, 223, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 8px 20px -12px rgba(94, 62, 30, 0.35);
+  font-size: 0.8125rem;
+  line-height: 1.2;
+  font-weight: 500;
+  color: #3b2a1c;
+}
+
+.process__active-text::before {
+  content: '';
+  flex-shrink: 0;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: #8a5a2b;
+}
+
+/* ---------- Stage cards grid ---------- */
+.process__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+}
+
+.process__grid-item {
+  display: flex;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 767px) {
+  .process__eyebrow::after {
+    flex-basis: 4rem;
+    margin-left: 1rem;
+  }
+
+  .process__active {
+    justify-content: center;
+    margin-inline: 0.75rem;
+  }
+
+  .process__active-text {
+    font-size: 0.75rem;
+    text-align: left;
+  }
+
+  .process::before {
+    right: -20rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .process__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .process__header {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 3rem;
+  }
+
+  .process__lead {
+    flex-shrink: 0;
+    margin-bottom: 0.25rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  .process__grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}

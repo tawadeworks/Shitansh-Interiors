@@ -1,0 +1,150 @@
+.ba__labels {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+}
+
+.ba__tag {
+  padding: 0.25rem 0.75rem;
+  border-radius: var(--radius-full);
+}
+
+.ba__tag--before {
+  background-color: var(--alabaster);
+  border: 1px solid var(--stone-border);
+  color: var(--muted-stone);
+}
+
+.ba__tag--after {
+  background-color: var(--charcoal);
+  color: var(--alabaster);
+}
+
+.ba__percentage {
+  color: var(--bronze-dark);
+  font-weight: 700;
+}
+
+.ba__stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  border: 1px solid var(--stone-border);
+  background-color: var(--alabaster);
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.ba__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.ba__img--after {
+  position: absolute;
+  inset: 0;
+}
+
+.ba__img--before {
+  filter: grayscale(100%) brightness(0.95);
+}
+
+.ba__before {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.ba__divider {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 0.125rem;
+  background-color: var(--alabaster);
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+  pointer-events: none;
+  z-index: 10;
+}
+
+.ba__handle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: var(--radius-full);
+  background-color: var(--charcoal);
+  color: var(--alabaster);
+  border: 2px solid var(--alabaster);
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Invisible native range covers the stage: drag, touch and keyboard all work */
+.ba__range {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+  z-index: 20;
+}
+
+.ba__stage:has(.ba__range:focus-visible) .ba__handle {
+  outline: 2px solid var(--bronze);
+  outline-offset: 2px;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 639px) {
+  .ba__labels {
+    flex-wrap: wrap;
+    row-gap: 0.5rem;
+  }
+
+  /* Pills share the first row, the live split readout sits centred below */
+  .ba__percentage {
+    order: 3;
+    width: 100%;
+    text-align: center;
+  }
+}
+
+@media (max-width: 424px) {
+  .ba__labels {
+    font-size: 0.6875rem;
+    letter-spacing: 0.1em;
+  }
+
+  .ba__tag {
+    padding-inline: 0.625rem;
+  }
+}
+
+@media (min-width: 640px) {
+  .ba__stage {
+    aspect-ratio: 16 / 9;
+  }
+
+  .ba__handle {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+}

@@ -1,0 +1,116 @@
+.consult-form {
+  border-radius: var(--radius-2xl);
+  background-color: var(--alabaster);
+  border: 1px solid var(--stone-border);
+  padding: 1.5rem;
+}
+
+.consult-form > * + * {
+  margin-top: 1rem;
+}
+
+/* The live region stays in the DOM but takes no space until it has content */
+.consult-form > [role='status']:empty {
+  display: none;
+}
+
+.consult-form__title {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  line-height: 2rem;
+  color: var(--charcoal);
+}
+
+.consult-form__intro {
+  font-size: 0.75rem;
+  line-height: 1.625;
+  color: var(--muted-stone);
+}
+
+.consult-form__label {
+  display: block;
+  margin-bottom: 0.375rem;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-weight: 600;
+  color: var(--charcoal);
+}
+
+.consult-form__input {
+  width: 100%;
+  padding: 0.625rem 1rem;
+  border-radius: var(--radius-xl);
+  background-color: var(--stone-soft-60);
+  border: 1px solid var(--stone-border);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: var(--charcoal);
+  transition: border-color 150ms ease;
+}
+
+.consult-form__input:focus,
+.consult-form__input:focus-visible {
+  outline: none;
+  border-color: var(--bronze);
+}
+
+.consult-form__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+}
+
+.consult-form__submit {
+  width: 100%;
+  padding: 0.875rem 1.5rem;
+  letter-spacing: 0.18em;
+}
+
+.consult-form__confirmation {
+  border-radius: var(--radius-xl);
+  background-color: var(--stone-soft);
+  border: 1px solid var(--bronze);
+  padding: 1rem;
+  font-size: 0.875rem;
+  line-height: 1.625;
+  color: var(--charcoal);
+}
+
+.consult-form__confirmation-title {
+  font-weight: 600;
+  color: var(--charcoal);
+}
+
+.consult-form__confirmation-detail {
+  margin-top: 0.25rem;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  color: var(--muted-stone);
+}
+
+.consult-form__confirmation-detail strong {
+  color: var(--charcoal);
+}
+
+.consult-form__confirmation-detail .consult-form__confirmation-estimate {
+  color: var(--bronze-dark);
+}
+
+/* Avoid iOS zoom-on-focus without changing desktop sizing */
+@media (max-width: 639px) and (pointer: coarse) {
+  .consult-form__input {
+    font-size: 1rem;
+  }
+}
+
+@media (min-width: 640px) {
+  .consult-form {
+    padding: 1.75rem;
+  }
+
+  .consult-form__row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

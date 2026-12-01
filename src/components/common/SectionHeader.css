@@ -1,0 +1,36 @@
+.section-header {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 2.5rem;
+}
+
+.section-header__main {
+  max-width: 42rem;
+}
+
+.section-header__lead {
+  max-width: 24rem;
+  font-size: 0.875rem;
+  line-height: 1.625;
+  color: var(--muted-stone);
+}
+
+@media (min-width: 768px) {
+  .section-header--md {
+    flex-direction: row;
+    align-items: flex-end;
+  }
+}
+
+.section-header--lg {
+  gap: 1.5rem;
+}
+
+@media (min-width: 1024px) {
+  .section-header--lg {
+    flex-direction: row;
+    align-items: flex-end;
+  }
+}

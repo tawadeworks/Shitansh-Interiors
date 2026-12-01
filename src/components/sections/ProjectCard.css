@@ -1,0 +1,116 @@
+.project-card {
+  width: 100%;
+  border-radius: var(--radius-2xl);
+  background-color: var(--alabaster);
+  border: 1px solid var(--stone-border);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.project-card__media {
+  aspect-ratio: 4 / 3;
+  width: 100%;
+  background-color: var(--stone-soft);
+  overflow: hidden;
+}
+
+.project-card__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.project-card__body {
+  padding: 1.5rem;
+}
+
+.project-card__body > * + * {
+  margin-top: 0.625rem;
+}
+
+.project-card__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  line-height: 1rem;
+}
+
+.project-card__category {
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-weight: 600;
+  color: var(--bronze-dark);
+}
+
+.project-card__area {
+  color: var(--muted-stone);
+}
+
+.project-card__title {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  line-height: 1.375;
+  color: var(--charcoal);
+}
+
+.project-card__owner {
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 600;
+  color: var(--charcoal-90);
+}
+
+.project-card__quote {
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--stone-border-70);
+  font-size: 0.875rem;
+  line-height: 1.625;
+  color: var(--muted-stone);
+  font-style: italic;
+}
+
+.project-card__footer {
+  padding: 0.25rem 1.5rem 1.5rem;
+}
+
+.project-card__inspect {
+  width: 100%;
+  padding: 0.625rem 1rem;
+  border: 1px solid var(--stone-border);
+  background-color: var(--stone-soft-70);
+  letter-spacing: 0.15em;
+  color: var(--charcoal);
+}
+
+.project-card__inspect:hover {
+  background-color: var(--charcoal);
+  color: var(--alabaster);
+  border-color: var(--charcoal);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 374px) {
+  .project-card__body {
+    padding: 1.25rem;
+  }
+
+  .project-card__footer {
+    padding-inline: 1.25rem;
+    padding-bottom: 1.25rem;
+  }
+
+  .project-card__meta {
+    flex-wrap: wrap;
+  }
+}
+
+@media (min-width: 640px) {
+  .project-card__title {
+    font-size: 1.5rem;
+    line-height: 2rem;
+  }
+}

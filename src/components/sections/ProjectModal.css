@@ -1,0 +1,152 @@
+.project-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background-color: rgba(22, 22, 21, 0.7);
+  padding: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.project-modal__dialog {
+  width: 100%;
+  max-width: 42rem;
+  margin-block: auto;
+  border-radius: var(--radius-2xl);
+  background-color: var(--alabaster);
+  border: 1px solid var(--stone-border);
+  overflow: hidden;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+}
+
+.project-modal__media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  background-color: var(--stone-soft);
+}
+
+.project-modal__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.project-modal__close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: var(--radius-full);
+  background-color: var(--alabaster-95);
+  color: var(--charcoal);
+  border: 1px solid var(--stone-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition-colors);
+}
+
+.project-modal__close:hover {
+  background-color: var(--charcoal);
+  color: var(--alabaster);
+}
+
+.project-modal__body {
+  padding: 1.5rem;
+}
+
+.project-modal__body > * + * {
+  margin-top: 1rem;
+}
+
+.project-modal__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  line-height: 1rem;
+}
+
+.project-modal__category {
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-weight: 600;
+  color: var(--bronze-dark);
+}
+
+.project-modal__area {
+  font-weight: 500;
+  color: var(--muted-stone);
+}
+
+.project-modal__title {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  line-height: 2rem;
+  color: var(--charcoal);
+}
+
+.project-modal__owner {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 600;
+  color: var(--charcoal-85);
+}
+
+.project-modal__summary {
+  font-size: 0.875rem;
+  line-height: 1.625;
+  color: var(--muted-stone);
+}
+
+.project-modal__quote {
+  border-radius: var(--radius-xl);
+  background-color: var(--stone-soft);
+  padding: 1rem;
+  border-left: 4px solid var(--bronze);
+}
+
+.project-modal__quote p {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1rem;
+  line-height: 1.625;
+  color: var(--charcoal);
+}
+
+.project-modal__actions {
+  padding-top: 0.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.75rem;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 424px) {
+  .project-modal__actions .btn {
+    flex: 1 1 auto;
+  }
+}
+
+@media (min-width: 640px) {
+  .project-modal {
+    padding: 1.5rem;
+  }
+
+  .project-modal__body {
+    padding: 2rem;
+  }
+
+  .project-modal__title {
+    font-size: 1.875rem;
+    line-height: 2.25rem;
+  }
+}

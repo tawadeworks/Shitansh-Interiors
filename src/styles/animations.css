@@ -1,0 +1,406 @@
+/* ==========================================================================
+   Animation system — every reusable keyframe and animation class lives here.
+   Only transform + opacity are animated, so nothing causes layout shift.
+   ========================================================================== */
+
+:root {
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --anim-duration: 800ms;
+  --reveal-duration: 750ms;
+  --stagger-step: 90ms;
+}
+
+/* ---------- Keyframes ---------- */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fadeDown {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -12px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes slideLeft {
+  from {
+    opacity: 0;
+    transform: translate3d(32px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes slideRight {
+  from {
+    opacity: 0;
+    transform: translate3d(-32px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes dialogIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes iconSwap {
+  from {
+    opacity: 0;
+    transform: rotate(-90deg) scale(0.7);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes handleHint {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-3px);
+  }
+  75% {
+    transform: translateX(3px);
+  }
+}
+
+@keyframes pulseRing {
+  0% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  70%,
+  100% {
+    opacity: 0;
+    transform: scale(1.45);
+  }
+}
+
+/* Smooth infinite horizontal marquee (from reference) */
+@keyframes marqueeScroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+/* ---------- Entrance animations (play on mount) ---------- */
+.fade-in,
+.fade-up,
+.fade-down,
+.slide-left,
+.slide-right,
+.scale-in {
+  animation-duration: var(--anim-duration);
+  animation-timing-function: var(--ease-out);
+  animation-fill-mode: both;
+  animation-delay: var(--anim-delay, 0ms);
+}
+
+.fade-in {
+  animation-name: fadeIn;
+}
+
+.fade-up {
+  animation-name: fadeUp;
+}
+
+.fade-down {
+  animation-name: fadeDown;
+}
+
+.slide-left {
+  animation-name: slideLeft;
+}
+
+.slide-right {
+  animation-name: slideRight;
+}
+
+.scale-in {
+  animation-name: scaleIn;
+}
+
+.anim-fast {
+  --anim-duration: 350ms;
+}
+
+/* Entrance delay steps */
+.delay-1 {
+  --anim-delay: 100ms;
+}
+.delay-2 {
+  --anim-delay: 200ms;
+}
+.delay-3 {
+  --anim-delay: 300ms;
+}
+.delay-4 {
+  --anim-delay: 400ms;
+}
+.delay-5 {
+  --anim-delay: 500ms;
+}
+
+/* ---------- Scroll reveal ----------
+   Hidden state only applies when <html> has .js-reveal (added by main.jsx),
+   so content stays visible if scripts never run. */
+.js-reveal .reveal {
+  opacity: 0;
+  transform: translate3d(0, 24px, 0);
+  transition: opacity var(--reveal-duration) var(--ease-out), transform var(--reveal-duration) var(--ease-out);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.js-reveal .reveal--fade {
+  transform: none;
+}
+
+.js-reveal .reveal--down {
+  transform: translate3d(0, -16px, 0);
+}
+
+.js-reveal .reveal--slide-left {
+  transform: translate3d(32px, 0, 0);
+}
+
+.js-reveal .reveal--slide-right {
+  transform: translate3d(-32px, 0, 0);
+}
+
+.js-reveal .reveal--scale {
+  transform: scale(0.97);
+}
+
+.js-reveal .reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Staggered children: index is supplied via the --stagger-index custom property */
+.stagger-item {
+  --reveal-delay: calc(var(--stagger-index, 0) * var(--stagger-step));
+  --anim-delay: calc(var(--stagger-index, 0) * var(--stagger-step));
+}
+
+/* ---------- Hover effects ---------- */
+
+/* Card elevation (reference .studio-card) */
+.hover-lift {
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.hover-lift:hover {
+  transform: translateY(-3px);
+  border-color: var(--bronze);
+  box-shadow: 0 12px 28px -10px rgba(22, 22, 21, 0.08);
+}
+
+/* Image zoom — on itself, or when a .hover-group ancestor is hovered */
+.hover-scale {
+  transition: transform 0.7s var(--ease-out);
+}
+
+.hover-scale:hover,
+.hover-group:hover .hover-scale {
+  transform: scale(1.04);
+}
+
+/* Arrow icons inside buttons nudge forward */
+.hover-nudge svg {
+  transition: transform 0.25s var(--ease-out);
+}
+
+.hover-nudge:hover svg,
+.hover-group:hover .hover-nudge svg {
+  transform: translateX(3px);
+}
+
+.hover-nudge-diagonal svg,
+.hover-group .hover-nudge-diagonal svg {
+  transition: transform 0.25s var(--ease-out);
+}
+
+.hover-nudge-diagonal:hover svg,
+.hover-group:hover .hover-nudge-diagonal svg {
+  transform: translate(2px, -2px);
+}
+
+/* Animated underline for text links */
+.link-underline {
+  position: relative;
+}
+
+.link-underline::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 1px;
+  background-color: var(--bronze);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.3s var(--ease-out);
+}
+
+.link-underline:hover::after,
+.link-underline:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* ---------- Component motion ---------- */
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 28s linear infinite;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+.icon-swap {
+  animation: iconSwap 0.3s var(--ease-out) both;
+}
+
+/* Soft expanding glow ring (active timeline node) — uses ::after so the host keeps its own transform */
+.pulse-ring {
+  position: relative;
+}
+
+.pulse-ring::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: inherit;
+  border: 2px solid rgba(166, 124, 82, 0.55);
+  pointer-events: none;
+  animation: pulseRing 2.4s var(--ease-out) infinite;
+}
+
+.hint-nudge {
+  animation: handleHint 1.6s ease-in-out 1s 3;
+}
+
+.backdrop-in {
+  animation: fadeIn 0.25s ease-out both;
+}
+
+.dialog-in {
+  animation: dialogIn 0.4s var(--ease-out) both;
+}
+
+/* Re-keyed values (estimate output) settle in softly */
+.value-change {
+  animation: fadeUp 0.35s var(--ease-out) both;
+  --anim-delay: 0ms;
+}
+
+/* ---------- Smaller screens: shorter, vertical-only motion ---------- */
+@media (max-width: 767px) {
+  :root {
+    --reveal-duration: 600ms;
+    --stagger-step: 70ms;
+  }
+
+  .js-reveal .reveal,
+  .js-reveal .reveal--slide-left,
+  .js-reveal .reveal--slide-right {
+    transform: translate3d(0, 16px, 0);
+  }
+
+  .js-reveal .reveal--fade {
+    transform: none;
+  }
+
+  .js-reveal .reveal.is-visible {
+    transform: none;
+  }
+}
+
+/* ---------- Accessibility: reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+
+  .marquee-track,
+  .pulse-ring::after {
+    animation: none;
+  }
+
+  .pulse-ring::after {
+    opacity: 0;
+  }
+
+  .js-reveal .reveal {
+    opacity: 1;
+    transform: none;
+  }
+
+  .hover-lift:hover,
+  .hover-scale:hover,
+  .hover-group:hover .hover-scale {
+    transform: none;
+  }
+}

@@ -1,0 +1,257 @@
+/* ---------- Section layout ---------- */
+.estimator {
+  background-color: var(--stone-soft-70);
+  border-top: 1px solid var(--stone-border);
+}
+
+.estimator__intro {
+  max-width: 48rem;
+  margin-bottom: 2.5rem;
+}
+
+.estimator__lead {
+  margin-top: 0.75rem;
+  font-size: 0.875rem;
+  line-height: 1.625;
+  color: var(--muted-stone);
+}
+
+.estimator__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2rem;
+  align-items: start;
+}
+
+.estimator__summary-col > * + * {
+  margin-top: 1.5rem;
+}
+
+@media (min-width: 640px) {
+  .estimator__lead {
+    font-size: 1rem;
+    line-height: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .estimator__title {
+    font-size: 2.75rem;
+  }
+
+  .estimator__grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+
+  .estimator__controls-col {
+    grid-column: span 7 / span 7;
+  }
+
+  .estimator__summary-col {
+    grid-column: span 5 / span 5;
+  }
+}
+
+/* ---------- Controls card ---------- */
+.estimator-controls {
+  border-radius: var(--radius-2xl);
+  background-color: var(--alabaster);
+  border: 1px solid var(--stone-border);
+  padding: 1.25rem;
+}
+
+.estimator-controls > * + * {
+  margin-top: 1.5rem;
+}
+
+.estimator-controls__block {
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--stone-border);
+}
+
+.estimator-controls__label {
+  font-size: 0.75rem;
+  line-height: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-weight: 600;
+  color: var(--charcoal);
+}
+
+.estimator-controls__label--spaced {
+  margin-bottom: 0.75rem;
+}
+
+.estimator-controls__area-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.estimator-controls__readout {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  line-height: 2rem;
+  font-weight: 500;
+  color: var(--bronze-dark);
+}
+
+.estimator-controls__ticks {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 0.375rem;
+  font-size: 11px;
+  color: var(--muted-stone);
+}
+
+.estimator-controls__presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.estimator-controls__tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.estimator-controls__rooms-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.estimator-controls__hint {
+  font-size: 11px;
+  color: var(--muted-stone);
+}
+
+.estimator-controls__rooms {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
+}
+
+/* Bronze range slider (reference) */
+.bronze-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--stone-border);
+  outline: none;
+  cursor: pointer;
+}
+
+.bronze-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--charcoal);
+  border: 3px solid var(--bronze);
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(22, 22, 21, 0.2);
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.bronze-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.08);
+  background: var(--bronze);
+}
+
+.bronze-slider::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--charcoal);
+  border: 3px solid var(--bronze);
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(22, 22, 21, 0.2);
+}
+
+.bronze-slider:focus-visible {
+  outline: 2px solid var(--bronze);
+  outline-offset: 6px;
+}
+
+/* Room option checkbox cards */
+.room-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.875rem;
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--stone-border);
+  background-color: var(--stone-soft-55);
+  cursor: pointer;
+  transition: var(--transition-colors);
+}
+
+.room-option:hover {
+  border-color: var(--bronze);
+}
+
+.room-option__checkbox {
+  flex-shrink: 0;
+  margin-top: 0.125rem;
+  width: 1rem;
+  height: 1rem;
+  accent-color: var(--charcoal);
+  border-radius: 0.25rem;
+  cursor: pointer;
+}
+
+.room-option__text {
+  font-size: 0.875rem;
+  line-height: 1.375;
+}
+
+.room-option__title {
+  display: block;
+  font-weight: 600;
+  color: var(--charcoal);
+}
+
+.room-option__detail {
+  font-size: 0.75rem;
+  line-height: 1rem;
+  color: var(--muted-stone);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 424px) {
+  /* Five tick labels can't fit a narrow track: keep the ends + midpoint */
+  .estimator-controls__ticks span:nth-child(2),
+  .estimator-controls__ticks span:nth-child(4) {
+    display: none;
+  }
+
+  .estimator-controls__rooms-head {
+    flex-wrap: wrap;
+    row-gap: 0.25rem;
+  }
+}
+
+@media (min-width: 640px) {
+  .estimator-controls {
+    padding: 1.75rem;
+  }
+
+  .estimator-controls__rooms {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .room-option--wide {
+    grid-column: span 2 / span 2;
+  }
+}

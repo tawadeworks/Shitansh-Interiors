@@ -1,0 +1,35 @@
+.marquee {
+  border-block: 1px solid var(--stone-border);
+  background-color: var(--stone-soft-70);
+  padding-block: 1rem;
+  overflow: hidden;
+}
+
+.marquee .marquee-track {
+  align-items: center;
+}
+
+.marquee__set {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  padding-inline: 1rem;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-weight: 500;
+  color: var(--charcoal-85);
+  white-space: nowrap;
+}
+
+.marquee__dot {
+  color: var(--bronze);
+}
+
+@media (min-width: 640px) {
+  .marquee__set {
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+  }
+}
